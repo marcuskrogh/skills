@@ -65,4 +65,4 @@
 - Workflow: delta-fast
 
 ## Next
-`/test MD-1` — the catalogue diff is on the branch and the testing pass has not run yet
+`/restructure MD-1` — testing is recorded and the structure pass has not run yet

@@ -47,5 +47,8 @@ structure_notes: ceiling sentences stay in the existing pages; no new module
 crap: scripts/test_copilot_catalog.py main complexity 8, nested false, shape flat; no-coverage CRAP 72 is the guide score, not a nested conditional
 smells_fixed: none
 
+### 2026-12-12
+Test outcome: ready. Task stays In Progress. Touched paths are the four catalogue files plus `scripts/test_copilot_catalog.py` and `scripts/validate-skills.ps1`. Each pass-criteria row has a lock in those scripts. `git diff main -- skills/concepts/platforms/cursor.md skills/concepts/platforms/claude-code.md` is empty. CRAP on `main` is complexity 8, nested false, shape flat. The no-coverage score is 72 and is not a nested conditional. No working surface. No gap to close.
+
 ## Next
-`/test MD-1` — the catalogue diff is on the branch and the testing pass has not run yet
+`/restructure MD-1` — testing is recorded and the structure pass has not run yet
