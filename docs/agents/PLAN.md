@@ -65,4 +65,4 @@
 - Workflow: delta-fast
 
 ## Next
-`/restructure MD-1` — testing is recorded and the structure pass has not run yet
+`/review MD-1` — the structure pass is recorded and review has not run yet

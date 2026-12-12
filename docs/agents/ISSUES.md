@@ -2,8 +2,8 @@
 
 | Key | Type | Title | Status | Parent | Artifact | Next |
 |-----|------|-------|--------|--------|----------|------|
-| MD-1 | Task | GPT-6.3 Astra catalogue ceilings | In Progress | | docs/agents/PLAN.md | `/restructure MD-1` |
-| MD-2 | Sub-task | Update catalogue ceilings and lock tests | Done | MD-1 | docs/agents/PLAN.md | `/restructure MD-1` |
+| MD-1 | Task | GPT-6.3 Astra catalogue ceilings | In Review | | docs/agents/PLAN.md | `/review MD-1` |
+| MD-2 | Sub-task | Update catalogue ceilings and lock tests | Done | MD-1 | docs/agents/PLAN.md | `/review MD-1` |
 
 ## Log
 
@@ -18,3 +18,6 @@ Implement outcome: built. MD-2 Done. Lock was red (21 checks) then green. `pytho
 
 ### 2026-12-12
 Test outcome: ready. Locks cover the pass criteria. `cursor.md` and `claude-code.md` are unchanged against main. No gap closed. Next: `/restructure MD-1` — testing is recorded and the structure pass has not run yet.
+
+### 2026-12-12
+Restructure outcome: ready. No catalogue structure breach to extract. Task is In Review. Next: `/review MD-1` — the structure pass is recorded and review has not run yet.

@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Type | Task |
-| Status | In Progress |
+| Status | In Review |
 | Parent | |
 | Children | MD-2 |
 | Artifact | docs/agents/PLAN.md |
@@ -50,5 +50,8 @@ smells_fixed: none
 ### 2026-12-12
 Test outcome: ready. Task stays In Progress. Touched paths are the four catalogue files plus `scripts/test_copilot_catalog.py` and `scripts/validate-skills.ps1`. Each pass-criteria row has a lock in those scripts. `git diff main -- skills/concepts/platforms/cursor.md skills/concepts/platforms/claude-code.md` is empty. CRAP on `main` is complexity 8, nested false, shape flat. The no-coverage score is 72 and is not a nested conditional. No working surface. No gap to close.
 
+### 2026-12-12
+Restructure outcome: ready. Task is In Review. Touched units are catalogue sentences and `main` in `scripts/test_copilot_catalog.py`. `main` is a flat assertion list, complexity 8, nested false. That matches this script's existing shape, so it stays. No named smell in the changed hunks. No new module.
+
 ## Next
-`/restructure MD-1` — testing is recorded and the structure pass has not run yet
+`/review MD-1` — the structure pass is recorded and review has not run yet
