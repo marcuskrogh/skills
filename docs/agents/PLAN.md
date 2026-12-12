@@ -65,4 +65,4 @@
 - Workflow: delta-fast
 
 ## Next
-`/review MD-1` — the structure pass is recorded and review has not run yet
+Done — MD-1

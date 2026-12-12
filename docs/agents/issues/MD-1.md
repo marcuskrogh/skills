@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Type | Task |
-| Status | In Review |
+| Status | Done |
 | Parent | |
 | Children | MD-2 |
 | Artifact | docs/agents/PLAN.md |
@@ -53,5 +53,11 @@ Test outcome: ready. Task stays In Progress. Touched paths are the four catalogu
 ### 2026-12-12
 Restructure outcome: ready. Task is In Review. Touched units are catalogue sentences and `main` in `scripts/test_copilot_catalog.py`. `main` is a flat assertion list, complexity 8, nested false. That matches this script's existing shape, so it stays. No named smell in the changed hunks. No new module.
 
+### 2026-12-12
+Review outcome: CLEAN. Depth focused, lasers sequential. Core and Architecture lasers returned no findings. Integration skipped: no contract change. Found 0, fixed 0, discarded 0. GitHub rejected the APPROVE review API (HTTP 403). The review body is the comment on https://github.com/marcuskrogh/skills/pull/77.
+
+### 2026-12-12
+Ship closeout. Changelog skipped: this is an agent catalogue change, and catalogue ships #75 and #76 did not add a changelog row. Next: Done.
+
 ## Next
-`/review MD-1` — the structure pass is recorded and review has not run yet
+Done — MD-1
