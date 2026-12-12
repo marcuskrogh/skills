@@ -65,4 +65,4 @@
 - Workflow: delta-fast
 
 ## Next
-`/implement MD-1` — the shape is recorded and the catalogue text is not updated yet
+`/test MD-1` — the catalogue diff is on the branch and the testing pass has not run yet

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lock the GitHub Copilot ceiling on Gemini 4 Neon."""
+"""Lock catalogue ceilings: Gemini 4 Neon, and GPT-6.3 Astra after GPT-6.2 Sol."""
 
 from __future__ import annotations
 
@@ -21,7 +21,31 @@ RANK3 = "| 3 | Google | Gemini 4 Neon | preferred ceiling (`gemini-4-neon`); fal
 RANK4 = "| 4 | Anthropic | Claude Opus 5.5 | ceiling after Gemini 4 Neon is insufficient |"
 COST = "Gemini 4 Neon is the preferred capability ceiling."
 INSTALL = ROOT / "templates" / "agent-install" / "harness" / "copilot.md"
-ASTRA = "Opus 5.5 and GPT-6.2 Astra"
+ASTRA = "Opus 5.5 and GPT-6.3 Astra"
+ASTRA_SLUG = "`gpt-6.3-astra`"
+ASTRA_PRIOR = "`gpt-6.2-astra`"
+ASTRA_AFTER_SOL = "only after `gpt-6.2-sol` is insufficient"
+CODEX = ROOT / "skills" / "concepts" / "platforms" / "codex.md"
+GENERAL_NEON = (
+    "| 5 | Google | Gemini 4 Neon | preferred ceiling (`gemini-4-neon`); "
+    "fallback `gemini-4-carbon` |"
+)
+CODEX_HIGH = "| 1 | OpenAI | GPT-6.2 Sol | `gpt-6.2-sol` | `gpt-6.1-sol` |"
+CODEX_MID = "| 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra` | `gpt-6-sol` |"
+CODEX_LOW = "| 1 | OpenAI | GPT-6 Luna | `gpt-6-luna` | `gpt-5.6-luna` |"
+COPILOT_MID = "| 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra`; efficient workhorse |"
+COPILOT_LOW = "| 1 | OpenAI | GPT-6 Luna | value worker |"
+GENERAL_SOL = "| 2 | OpenAI | GPT-6.2 Sol | `gpt-6.2-sol`, `gpt-6.1-sol` |"
+GENERAL_TERRA = "| 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra` |"
+GENERAL_LUNA = "| 1 | OpenAI | GPT-6 Luna | `gpt-6-luna`, `gpt-5.6-luna` |"
+INDEX_NEON = (
+    "Gemini 4 Neon** (`gemini-4-neon`, fallback `gemini-4-carbon`) "
+    "is the preferred capability ceiling"
+)
+UNTOUCHED = (
+    ROOT / "skills" / "concepts" / "platforms" / "cursor.md",
+    ROOT / "skills" / "concepts" / "platforms" / "claude-code.md",
+)
 
 ABSENT_FROM_COPILOT = (
     "Gemini 4 Argon",
@@ -71,8 +95,14 @@ def main() -> int:
         "Gemini 4 Carbon is the preferred capability ceiling." not in copilot,
         "cost split does not name Gemini 4 Carbon as the preferred ceiling",
     )
-    check(ASTRA in copilot, "cost split names GPT-6.2 Astra as a ceiling")
+    check(ASTRA in copilot, "cost split names GPT-6.3 Astra as a ceiling")
+    check(ASTRA_SLUG in copilot, "github-copilot.md names gpt-6.3-astra")
+    check(ASTRA_PRIOR in copilot, "github-copilot.md keeps gpt-6.2-astra as the prior slug")
+    check(ASTRA_AFTER_SOL in copilot, "github-copilot.md passes Astra only after gpt-6.2-sol")
+    check("GPT-6.2 Astra" not in copilot, "github-copilot.md does not keep GPT-6.2 Astra as the ceiling name")
     check("GPT-6 Astra" not in copilot, "github-copilot.md does not name GPT-6 Astra")
+    check(COPILOT_MID in copilot, "mid rank 1 stays GPT-6.1 Terra")
+    check(COPILOT_LOW in copilot, "low rank 1 stays GPT-6 Luna")
     check(RANK2 in copilot, "high rank 2 is GPT-6.2 Sol")
     check(RANK3 in copilot, "high rank 3 is Gemini 4 Neon with a Carbon fallback")
     check(RANK4 in copilot, "Opus row follows Neon and does not name Argon")
@@ -86,24 +116,44 @@ def main() -> int:
         check(needle not in ranked, f"ranked Copilot rows omit {needle}")
 
     general = GENERAL.read_text()
-    check(
-        "| 5 | Google | Gemini 4 Argon | `gemini-4-argon` |" in general,
-        "general.md keeps the Argon row",
-    )
-    check("gemini-4-carbon" not in general, "general.md does not gain gemini-4-carbon")
-    check("gemini-4-neon" not in general, "general.md does not gain gemini-4-neon")
+    check(GENERAL_NEON in general, "general.md high row 5 is Gemini 4 Neon with a Carbon fallback")
+    check(GENERAL_SOL in general, "general.md high rank 2 stays GPT-6.2 Sol")
+    check(GENERAL_TERRA in general, "general.md mid rank 1 stays GPT-6.1 Terra")
+    check(GENERAL_LUNA in general, "general.md low rank 1 stays GPT-6 Luna")
+    check(ASTRA_SLUG in general, "general.md names gpt-6.3-astra")
+    check(ASTRA_PRIOR in general, "general.md keeps gpt-6.2-astra as the prior slug")
+    check(ASTRA_AFTER_SOL in general, "general.md passes Astra only after gpt-6.2-sol")
+    check("gemini-4-argon" not in general, "general.md does not contain gemini-4-argon")
+    check("Gemini 4 Argon" not in general, "general.md does not name Gemini 4 Argon")
+    check("GPT-6.2 Astra" not in general, "general.md does not keep GPT-6.2 Astra as the ceiling name")
     check("MAI Code 2" not in general, "general.md does not gain MAI Code 2")
 
     index = INDEX.read_text()
-    check(
-        "Gemini 4 Argon** (`gemini-4-argon`) is the preferred capability ceiling" in index,
-        "PLATFORM-CATALOGS.md rule 1 still names Argon",
-    )
-    check("**GPT-6.2 Astra**" in index, "PLATFORM-CATALOGS.md names GPT-6.2 Astra as a ceiling")
+    check(INDEX_NEON in index, "PLATFORM-CATALOGS.md rule 1 names Gemini 4 Neon")
+    check("**GPT-6.3 Astra**" in index, "PLATFORM-CATALOGS.md names GPT-6.3 Astra as a ceiling")
+    check(ASTRA_SLUG in index, "PLATFORM-CATALOGS.md names gpt-6.3-astra")
+    check(ASTRA_PRIOR in index, "PLATFORM-CATALOGS.md keeps gpt-6.2-astra as the prior slug")
+    check(ASTRA_AFTER_SOL in index, "PLATFORM-CATALOGS.md passes Astra only after gpt-6.2-sol")
+    check("gemini-4-argon" not in index, "PLATFORM-CATALOGS.md does not contain gemini-4-argon")
+    check("Gemini 4 Argon" not in index, "PLATFORM-CATALOGS.md does not name Gemini 4 Argon")
+    check("GPT-6.2 Astra" not in index, "PLATFORM-CATALOGS.md does not keep GPT-6.2 Astra as the ceiling name")
     check("GPT-6 Astra" not in index, "PLATFORM-CATALOGS.md does not name GPT-6 Astra")
-    check("gemini-4-carbon" not in index, "PLATFORM-CATALOGS.md does not gain gemini-4-carbon")
-    check("gemini-4-neon" not in index, "PLATFORM-CATALOGS.md does not gain gemini-4-neon")
     check("MAI Code 2" not in index, "PLATFORM-CATALOGS.md does not gain MAI Code 2")
+
+    codex = CODEX.read_text()
+    check("GPT-6.3 Astra" in codex, "codex.md names GPT-6.3 Astra as the ceiling")
+    check(ASTRA_SLUG in codex, "codex.md names gpt-6.3-astra")
+    check(ASTRA_PRIOR in codex, "codex.md keeps gpt-6.2-astra as the prior slug")
+    check(ASTRA_AFTER_SOL in codex, "codex.md passes Astra only after gpt-6.2-sol")
+    check("GPT-6.2 Astra" not in codex, "codex.md does not keep GPT-6.2 Astra as the ceiling name")
+    check(CODEX_HIGH in codex, "codex.md high rank 1 stays GPT-6.2 Sol")
+    check(CODEX_MID in codex, "codex.md mid rank 1 stays GPT-6.1 Terra")
+    check(CODEX_LOW in codex, "codex.md low rank 1 stays GPT-6 Luna")
+
+    for path in UNTOUCHED:
+        text = path.read_text()
+        check("gpt-6.3-astra" not in text, f"{path.name} does not gain gpt-6.3-astra")
+        check("gpt-6.2-astra" not in text, f"{path.name} does not gain gpt-6.2-astra")
 
     for path in CLOSED:
         text = path.read_text()

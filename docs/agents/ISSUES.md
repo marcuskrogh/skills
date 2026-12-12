@@ -2,8 +2,8 @@
 
 | Key | Type | Title | Status | Parent | Artifact | Next |
 |-----|------|-------|--------|--------|----------|------|
-| MD-1 | Task | GPT-6.3 Astra catalogue ceilings | To Do | | docs/agents/PLAN.md | `/implement MD-1` |
-| MD-2 | Sub-task | Update catalogue ceilings and lock tests | To Do | MD-1 | docs/agents/PLAN.md | `/implement MD-1` |
+| MD-1 | Task | GPT-6.3 Astra catalogue ceilings | In Progress | | docs/agents/PLAN.md | `/test MD-1` |
+| MD-2 | Sub-task | Update catalogue ceilings and lock tests | Done | MD-1 | docs/agents/PLAN.md | `/test MD-1` |
 
 ## Log
 
@@ -12,3 +12,6 @@ Define outcome: ready. Class tweak, template delta-fast. No ticket framework is 
 
 ### 2026-12-12
 Architect outcome: ready. `docs/agents/ARCHITECTURE.md` is on the delivery branch. PR: https://github.com/marcuskrogh/skills/pull/77. Next: `/implement MD-1` — the shape is recorded and the catalogue text is not updated yet.
+
+### 2026-12-12
+Implement outcome: built. MD-2 Done. Lock was red (21 checks) then green. `python3 scripts/test_copilot_catalog.py` and `scripts/validate-skills.ps1` exit 0. Next: `/test MD-1` — the catalogue diff is on the branch and the testing pass has not run yet.

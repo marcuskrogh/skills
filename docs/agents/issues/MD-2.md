@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Type | Sub-task |
-| Status | To Do |
+| Status | Done |
 | Parent | MD-1 |
 | Children | |
 | Artifact | docs/agents/PLAN.md |
@@ -23,3 +23,6 @@ Replace the OpenAI ceiling and the Gemini Argon ceiling in the four catalogue fi
 
 ### 2026-12-12
 Created with MD-1. One package.
+
+### 2026-12-12
+Done. Catalogue ceilings and lock tests match the MD-1 pass criteria. `python3 scripts/test_copilot_catalog.py` exits 0.

@@ -11,9 +11,10 @@ an explicit catalog slug on every spawn of every type. Never omit `model` and
 never pass `inherit` — omission lets the platform pick an off-catalog default.
 
 **Cost split:** Luna for Routine; GPT-6.1 Terra for Moderate; Grok, then GPT-6.2 Sol, for Demanding.
-Gemini 4 Neon is the preferred capability ceiling. Opus 5.5 and GPT-6.2 Astra
-remain ceilings: choose one only after Grok or GPT-6.2 Sol is insufficient on
-the same package.
+Gemini 4 Neon is the preferred capability ceiling. Opus 5.5 and GPT-6.3 Astra
+remain ceilings: choose Opus only after Grok or GPT-6.2 Sol is insufficient on
+the same package. Pass `gpt-6.3-astra` only after `gpt-6.2-sol` is insufficient.
+`gpt-6.2-astra` is the prior slug.
 
 **Harness enum.** Pass a slug from the ranked rows below that the harness
 accepts. If no catalog slug is in the enum, keep the work on the manager.

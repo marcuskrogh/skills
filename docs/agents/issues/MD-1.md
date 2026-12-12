@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Type | Task |
-| Status | To Do |
+| Status | In Progress |
 | Parent | |
 | Children | MD-2 |
 | Artifact | docs/agents/PLAN.md |
@@ -32,5 +32,20 @@ Define outcome: ready. Class tweak, template delta-fast, sandbox none. No ticket
 ### 2026-12-12
 Architect outcome: ready. Shape stamp is `docs/agents/ARCHITECTURE.md`. Task stays To Do.
 
+### 2026-12-12
+Implement outcome: built. MD-2 is Done. The new lock was red on the previous catalogue text (21 checks), then green after the ceiling edits. `python3 scripts/test_copilot_catalog.py` exits 0. `scripts/validate-skills.ps1` exits 0. `scripts/test_pipelines.py` and `scripts/test-harness-install.sh` exit 0.
+
+Package report:
+tests_added_or_updated: scripts/test_copilot_catalog.py, scripts/validate-skills.ps1
+spec_locks: each MD-1 pass-criteria row maps to those two lock scripts
+how_to_run: python3 scripts/test_copilot_catalog.py; pwsh -NoProfile -File scripts/validate-skills.ps1
+result: pass
+working_surfaces: none — catalogue markdown and string locks, no startable app
+coverage_notes: lock checks assert the new slugs and the absence of gemini-4-argon
+testability_notes: tests read the catalogue files as text; no new seam
+structure_notes: ceiling sentences stay in the existing pages; no new module
+crap: scripts/test_copilot_catalog.py main complexity 8, nested false, shape flat; no-coverage CRAP 72 is the guide score, not a nested conditional
+smells_fixed: none
+
 ## Next
-`/implement MD-1` — the shape is recorded and the catalogue text is not updated yet
+`/test MD-1` — the catalogue diff is on the branch and the testing pass has not run yet
