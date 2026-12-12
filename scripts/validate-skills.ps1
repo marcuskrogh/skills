@@ -957,6 +957,9 @@ function Test-PromotedGpt62Sol {
             '| 1 | OpenAI | GPT-6 Luna | `gpt-6-luna` | `gpt-5.6-luna` |'
         )
         Test-FileContains -Path (Join-Path $PlatformsDir "codex.md") -Needle 'only after `gpt-6.2-sol` is insufficient' -Label 'codex.md ceiling follows gpt-6.2-sol'
+        Test-FileContains -Path (Join-Path $PlatformsDir "codex.md") -Needle '`gpt-6.3-astra`' -Label 'codex.md ceiling slug is gpt-6.3-astra'
+        Test-FileContains -Path (Join-Path $PlatformsDir "codex.md") -Needle '`gpt-6.2-astra` is the prior slug' -Label 'codex.md keeps gpt-6.2-astra as the prior slug'
+        Test-SectionOmits -Section $codexText -Needle 'GPT-6.2 Astra' -FailLabel 'codex.md still names GPT-6.2 Astra as the ceiling' -OkLabel 'codex.md does not name GPT-6.2 Astra as the ceiling'
     }
 
     $copilotText = Get-CatalogText -Path (Join-Path $PlatformsDir "github-copilot.md")
@@ -978,6 +981,10 @@ function Test-PromotedGpt62Sol {
         Test-SectionLists -Section $mid -FailPrefix 'github-copilot.md mid rank 2 must list ' -OkPrefix 'github-copilot.md mid rank 2 lists ' -Needles @(
             '| 2 | OpenAI | GPT-6 Sol | when GPT-6.1 Terra is absent |'
         )
+        Test-FileContains -Path (Join-Path $PlatformsDir "github-copilot.md") -Needle 'Opus 5.5 and GPT-6.3 Astra' -Label 'github-copilot.md names GPT-6.3 Astra as a ceiling'
+        Test-FileContains -Path (Join-Path $PlatformsDir "github-copilot.md") -Needle 'Pass `gpt-6.3-astra` only after `gpt-6.2-sol` is insufficient' -Label 'github-copilot.md passes gpt-6.3-astra only after gpt-6.2-sol'
+        Test-FileContains -Path (Join-Path $PlatformsDir "github-copilot.md") -Needle '`gpt-6.2-astra` is the prior slug' -Label 'github-copilot.md keeps gpt-6.2-astra as the prior slug'
+        Test-SectionOmits -Section $copilotText -Needle 'GPT-6.2 Astra' -FailLabel 'github-copilot.md still names GPT-6.2 Astra as the ceiling' -OkLabel 'github-copilot.md does not name GPT-6.2 Astra as the ceiling'
     }
 
     $generalText = Get-CatalogText -Path (Join-Path $PlatformsDir "general.md")
@@ -989,8 +996,9 @@ function Test-PromotedGpt62Sol {
         )
         Test-SectionOmits -Section $high -Needle '| GPT-6 Sol |' -FailLabel 'general.md high still prefers GPT-6 Sol' -OkLabel 'general.md high does not prefer GPT-6 Sol'
         Test-SectionLists -Section $high -FailPrefix 'general.md high rank 5 must list ' -OkPrefix 'general.md high rank 5 lists ' -Needles @(
-            '| 5 | Google | Gemini 4 Argon | `gemini-4-argon` |'
+            '| 5 | Google | Gemini 4 Neon | preferred ceiling (`gemini-4-neon`); fallback `gemini-4-carbon` |'
         )
+        Test-SectionOmits -Section $high -Needle 'gemini-4-argon' -FailLabel 'general.md high still names gemini-4-argon' -OkLabel 'general.md high does not name gemini-4-argon'
         Test-SectionLists -Section $high -FailPrefix 'general.md high rank 6 must list ' -OkPrefix 'general.md high rank 6 lists ' -Needles @(
             '| 6 | Anthropic | Claude Opus 5.5 | `claude-opus-5-5`, `claude-opus-5` — ceiling; worse efficiency than Grok or GPT-6.2 Sol |'
         )
@@ -1000,15 +1008,20 @@ function Test-PromotedGpt62Sol {
         Test-SectionLists -Section $mid -FailPrefix 'general.md mid rank 3 must list ' -OkPrefix 'general.md mid rank 3 lists ' -Needles @(
             '| 3 | Google | Gemini 3.8 Flash | `gemini-3.8-flash`, `gemini-3.6-flash` |'
         )
-        Test-FileContains -Path (Join-Path $PlatformsDir "general.md") -Needle 'Do not start on Gemini 4 Argon, GPT-6.2 Astra, or Opus' -Label 'general.md does not start on the Argon ceiling'
+        Test-FileContains -Path (Join-Path $PlatformsDir "general.md") -Needle 'Do not start on Gemini 4 Neon, GPT-6.3 Astra, or Opus' -Label 'general.md does not start on the Neon ceiling'
+        Test-FileContains -Path (Join-Path $PlatformsDir "general.md") -Needle 'Astra (`gpt-6.3-astra`) only after `gpt-6.2-sol` is insufficient' -Label 'general.md passes gpt-6.3-astra only after gpt-6.2-sol'
+        Test-FileContains -Path (Join-Path $PlatformsDir "general.md") -Needle '`gpt-6.2-astra` is the prior Astra slug' -Label 'general.md keeps gpt-6.2-astra as the prior slug'
     }
 
     $indexPath = Join-Path $ConceptsDir "PLATFORM-CATALOGS.md"
     $indexText = Get-CatalogText -Path $indexPath
     if ($null -ne $indexText) {
         Test-FileContains -Path $indexPath -Needle 'Sol** (`gpt-6.2-sol`)' -Label 'PLATFORM-CATALOGS.md efficient OpenAI pick is gpt-6.2-sol'
-        Test-FileContains -Path $indexPath -Needle '**GPT-6.2 Astra**' -Label 'PLATFORM-CATALOGS.md names GPT-6.2 Astra as a ceiling'
-        Test-FileContains -Path $indexPath -Needle 'Gemini 4 Argon** (`gemini-4-argon`) is the preferred capability ceiling' -Label 'PLATFORM-CATALOGS.md preferred ceiling is gemini-4-argon'
+        Test-FileContains -Path $indexPath -Needle '**GPT-6.3 Astra**' -Label 'PLATFORM-CATALOGS.md names GPT-6.3 Astra as a ceiling'
+        Test-FileContains -Path $indexPath -Needle 'Gemini 4 Neon** (`gemini-4-neon`, fallback `gemini-4-carbon`) is the preferred capability ceiling' -Label 'PLATFORM-CATALOGS.md preferred ceiling is gemini-4-neon'
+        Test-FileContains -Path $indexPath -Needle 'Pass `gpt-6.3-astra` only after `gpt-6.2-sol` is insufficient' -Label 'PLATFORM-CATALOGS.md passes gpt-6.3-astra only after gpt-6.2-sol'
+        Test-SectionOmits -Section $indexText -Needle 'gemini-4-argon' -FailLabel 'PLATFORM-CATALOGS.md still names gemini-4-argon' -OkLabel 'PLATFORM-CATALOGS.md does not name gemini-4-argon'
+        Test-SectionOmits -Section $indexText -Needle 'GPT-6.2 Astra' -FailLabel 'PLATFORM-CATALOGS.md still names GPT-6.2 Astra as the ceiling' -OkLabel 'PLATFORM-CATALOGS.md does not name GPT-6.2 Astra as the ceiling'
         Test-SectionOmits -Section $indexText -Needle 'Sol** (`gpt-6-sol`)' -FailLabel 'PLATFORM-CATALOGS.md still names gpt-6-sol as the efficient OpenAI pick' -OkLabel 'PLATFORM-CATALOGS.md does not name gpt-6-sol as the efficient OpenAI pick'
         Test-SectionOmits -Section $indexText -Needle 'GPT-6 Astra' -FailLabel 'PLATFORM-CATALOGS.md still names GPT-6 Astra' -OkLabel 'PLATFORM-CATALOGS.md does not name GPT-6 Astra'
     }
@@ -1020,6 +1033,7 @@ function Test-PromotedGpt62Sol {
             Test-SectionOmits -Section $untouchedText -Needle 'gpt-6.1-sol' -FailLabel "$untouched must not gain gpt-6.1-sol" -OkLabel "$untouched does not list gpt-6.1-sol"
             Test-SectionOmits -Section $untouchedText -Needle 'gpt-6.2-sol' -FailLabel "$untouched must not gain gpt-6.2-sol" -OkLabel "$untouched does not list gpt-6.2-sol"
             Test-SectionOmits -Section $untouchedText -Needle 'gpt-6.2-astra' -FailLabel "$untouched must not gain gpt-6.2-astra" -OkLabel "$untouched does not list gpt-6.2-astra"
+            Test-SectionOmits -Section $untouchedText -Needle 'gpt-6.3-astra' -FailLabel "$untouched must not gain gpt-6.3-astra" -OkLabel "$untouched does not list gpt-6.3-astra"
         }
     }
 

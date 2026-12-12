@@ -9,9 +9,9 @@ an explicit catalog slug on every spawn of every type. Never omit `model` and
 never pass `inherit` — omission lets the platform pick an off-catalog default.
 
 **Cost split:** Luna for Routine, GPT-6.1 Terra for Moderate, GPT-6.2 Sol for Demanding / manager.
-GPT-6.2 Astra is the capability ceiling, not the efficiency rank: pass
-`gpt-6.2-astra` only after `gpt-6.2-sol` is insufficient on the same package.
-`gpt-6.1-sol` stays the high-row fallback.
+GPT-6.3 Astra is the capability ceiling, not the efficiency rank: pass
+`gpt-6.3-astra` only after `gpt-6.2-sol` is insufficient on the same package.
+`gpt-6.2-astra` is the prior slug. `gpt-6.1-sol` stays the high-row fallback.
 
 **Harness enum.** Pass a slug from the tables below that the harness accepts.
 If the prefer slug is absent, pass the row fallback. If no catalog slug is in

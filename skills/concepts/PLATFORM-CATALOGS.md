@@ -14,9 +14,9 @@ Claude Code / Codex / Copilot). An incomplete Task `model` enum is not unknown
 1. **Efficiency first** — rank by capability per cost, not peak score. A higher
    benchmark at several times the price is a worse rank. **Grok 4.7**, **GPT-6.2
    Sol** (`gpt-6.2-sol`), and **GPT-6.1 Terra** (`gpt-6.1-terra`) are the efficient picks.
-   **Gemini 4 Argon** (`gemini-4-argon`) is the preferred capability ceiling.
-   **GPT-6.2 Astra** and **Claude Opus** remain ceilings: use one only after the
-   efficient pick for that tier is insufficient. One workhorse may
+   **Gemini 4 Neon** (`gemini-4-neon`, fallback `gemini-4-carbon`) is the preferred capability ceiling.
+   **GPT-6.3 Astra** (`gpt-6.3-astra`, prior slug `gpt-6.2-astra`) and **Claude Opus** remain ceilings: use Opus only after the
+   efficient pick for that tier is insufficient. Pass `gpt-6.3-astra` only after `gpt-6.2-sol` is insufficient on the same package. One workhorse may
    cover both **low** and **mid**. Do not add a brand that costs more for a
    small score gain.
 2. **One prefer slug per provider** per category. Sol and Terra may share a
