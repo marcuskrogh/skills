@@ -60,9 +60,9 @@
 - Task: MD-1
 - Sub-tasks: MD-2
 - Branch: md-1-gpt-6-3-astra-catalog
-- PR: (opened with this plan)
+- PR: https://github.com/marcuskrogh/skills/pull/77
 - Classification: tweak
 - Workflow: delta-fast
 
 ## Next
-`/architect MD-1` — the catalogue edit has no shape record yet
+`/implement MD-1` — the shape is recorded and the catalogue text is not updated yet

@@ -7,7 +7,7 @@
 | Parent | |
 | Children | MD-2 |
 | Artifact | docs/agents/PLAN.md |
-| PR | |
+| PR | https://github.com/marcuskrogh/skills/pull/77 |
 | Created | 2026-12-12 |
 | Classification | tweak |
 | Workflow | delta-fast |
@@ -29,5 +29,8 @@ Update the platform catalogues so GPT-6.3 Astra (`gpt-6.3-astra`) is the OpenAI 
 ### 2026-12-12
 Define outcome: ready. Class tweak, template delta-fast, sandbox none. No ticket framework is named, so statuses stay To Do, In Progress, In Review, and Done.
 
+### 2026-12-12
+Architect outcome: ready. Shape stamp is `docs/agents/ARCHITECTURE.md`. Task stays To Do.
+
 ## Next
-`/architect MD-1` — the catalogue edit has no shape record yet
+`/implement MD-1` — the shape is recorded and the catalogue text is not updated yet
