@@ -29,6 +29,13 @@ replaces those tables. A logical state with no framework name follows that
 file's nearest-state rule, and the note goes in the issue comment or markdown
 mirror.
 
+A backend without an In Review state keeps the issue In Progress and records
+the review in the PR link and a comment. Read that issue back as logical
+**In Review** using that backend's rule. A backend may define a **Waiting**
+state for work only the user can unblock; when a skill ends waiting for the
+user's decision on the issue (not in chat), it uses that state, with one
+question, the options, and a recommendation in a comment.
+
 ## Current ticket
 
 When the user message or the current branch name contains a ticket key, `fetch`
@@ -50,6 +57,7 @@ Every backend must support:
 | `transition(key, status)` | Move to a logical status |
 | `link(parent, child, kind)` | Parent/child or relates |
 | `attach_or_link(key, path)` | Attach file or record repo path + SHA in description |
+| `project_update(project, health, body)` | Post a project status update (backends without projects: append a dated line to the mirror `## Log`) |
 
 ## Keys on dev-surfaces
 
@@ -60,7 +68,7 @@ Handoffs and other **dev-surfaces** always use the provider's issue key:
 `/define <KEY>` — …
 ```
 
-Examples: `MD-2`, `PROJ-124`, `#42`, `ENG-123`.
+Examples: `MD-2`, `PROJ-124`, `#42`, `PRO-123`.
 
 **Product surfaces** → [CONCEPT_IMPLEMENTATION](../concepts/CONCEPT_IMPLEMENTATION.md) **Dev-surface keys**.
 
@@ -114,7 +122,7 @@ or issue: it does not exist in the repo and will mislead reviewers.
 | markdown | Status field = `Done` (+ INDEX) |
 | jira | Workflow transition to Done |
 | github | `gh issue close` (completed) + drop in-progress/in-review labels |
-| linear | State = Done |
+| linear | State = Done, plus a comment with the PR URL, merge commit, and result |
 
 Ship is responsible for Done on Sub-tasks, Task, and Story-when-complete — see
 [../workflow/ship.md](../workflow/ship.md#closeout).
