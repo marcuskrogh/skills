@@ -92,7 +92,7 @@ README table:
 | markdown | Issues dir, Key prefix, Index |
 | jira | Site, Project key, Auth: env (`JIRA_EMAIL` + `JIRA_API_TOKEN`), optional Override file `docs/agents/jira.md` |
 | github | Repo (`owner/name`, default current `gh` repo), Labels |
-| linear | Team key, API (Linear MCP or `LINEAR_API_KEY`), optional Project |
+| linear | Team key, Project (required for delivery Tasks), Waiting status (optional), API (Linear MCP or `LINEAR_API_KEY`) |
 
 This page does not invent a mapping from README's `JIRA_BASE_URL` to format.md's Site. Use format.md when filling `WORKSPACE.md`. Use the README table as the published credential list. If setup asks for Site, that is the workspace field.
 

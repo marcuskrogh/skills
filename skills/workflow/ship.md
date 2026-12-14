@@ -35,6 +35,8 @@ architect, implement, test, restructure, and review is otherwise unchanged.
 | fix-forward outcome FAILED | Stop. Do not merge. |
 | Shipping procedure is human review, and fix-forward is CLEAN | closeout |
 
+**In Review** in this table is the logical status. A backend without that state still counts once the tracker contract says the issue is in review.
+
 Composed skills keep their full contracts, including defining a required input
 that is missing. Done when the suffix has completed or a hard stop is reported.
 
@@ -54,9 +56,10 @@ CLEAN. A FAILED agent review or a FAILED fix-forward stops the merge.
 2. **Merge** — that PR per WORKSPACE strategy. Failure → **stop**; close nothing;
    open no replacement PR. Done when merge succeeds (or already merged).
 3. **Sub-tasks** — every still-open child → **Done** (batch comment on parent OK).
-4. **Task** → **Done**; comment PR URL, merge SHA, closed Sub-tasks, **Next: Done**.
+4. **Task** → **Done**; comment PR URL, merge SHA, result in one sentence, closed Sub-tasks, **Next: Done**.
 5. **Story** (if linked) — comment phase Done + PR; if all child Tasks Done →
    Story **Done**; else leave open with Next hint to next open Task or `/summarise`.
+5a. **Project update** (linear) — after the Task and Story steps, post one project status update for the Task's project (done, next, waiting, risk, health) as [../tracker/backends/linear.md](../tracker/backends/linear.md) specifies. Skip when this close already posted that update. Done when the update is posted, or the provider is not linear.
 6. **Remote branch** — delete delivery head when the host allows; confirm no open
    PR remains for this Task.
 

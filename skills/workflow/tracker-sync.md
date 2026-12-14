@@ -13,6 +13,8 @@ To Do / Backlog  →  In Progress  →  In Review  →  Done
   bug / tweak / refine / rework / adopt
 ```
 
+Logical **In Review** in this matrix stays. A backend without that state follows [../tracker/reference.md](../tracker/reference.md) and its backend file.
+
 ## Matrix
 
 | Skill | Create / update | Status | Comments / links | Close |
@@ -57,3 +59,16 @@ To Do / Backlog  →  In Progress  →  In Review  →  Done
    ticket matching the work just done, including a standalone skill with no
    bound workflow. Map logical states through [inject.md](inject.md). Scope
    changes and notable findings go on the ticket.
+8. **Project update.** When the provider is linear, post one `project_update` at a
+   milestone: a release, a phase close, a decision, a blocker found or cleared,
+   or a scope change. **ship** also posts one after the Task is **Done**,
+   including when that close is not a separate milestone. One update per event.
+   The weekly update for every active project is the coordinator's, not a
+   pipeline skill's.
+9. **Waiting.** When the backend maps a **Waiting** status, a skill that stops
+   because only the user can unblock the issue (a decision, approval,
+   measurement, or sign-in) moves it to that status and comments one question,
+   the options, and a recommendation. An alignment question in chat leaves the
+   status unchanged. When the user answers on the issue, comment the answer and
+   return the issue to **In Progress** or **To Do**. A backend with no waiting
+   status keeps the current status and comments the question.

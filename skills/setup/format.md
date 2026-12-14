@@ -90,9 +90,10 @@ Agreed agent workspace setup.
 #### linear
 | Field | Value |
 |-------|-------|
-| Team key | ENG |
+| Team key | PRO |
+| Project | exact Linear project name (required for delivery Tasks) |
+| Waiting status | Waiting For Marcus (optional) |
 | API | Linear MCP or LINEAR_API_KEY |
-| Project | optional project name/id |
 
 ## Artifacts
 
@@ -187,7 +188,7 @@ When **Location** is `external`, no pipeline artifact is written into the repo:
 | Artifact location | `repo` |
 | Issues dir | `docs/agents/issues` |
 | Key prefix | `MD` |
-| Mirror | `true` |
+| Mirror | `true` (`false` when the provider is `linear`: Linear is the only status store) |
 | Mirror path | `docs/agents/ISSUES.md` |
 | Roadmap / Plan / Bug / Tweak / Refine / Rework / Adopt / Iterate / Model / Research / Sandbox | repo root `ROADMAP.md`, `PLAN.md`, `BUG.md`, `TWEAK.md`, `REFINE.md`, `REWORK.md`, `ADOPT.md`, `ITERATE.md`, `MODEL.md`, `RESEARCH.md`, `SANDBOX.md`; sandbox tree under `sandbox/` |
 | Base branch | `main` |
@@ -200,11 +201,13 @@ When **Location** is `external`, no pipeline artifact is written into the repo:
 
 ## Continuity rule
 
-Regardless of remote tracker, when **Mirror to markdown** is true (recommended):
+Regardless of remote tracker, when **Mirror to markdown** is true (recommended for markdown, jira, and github):
 
 1. Create/update rows in the mirror file whenever issues are created, transitioned, or handed off.
 2. Always write keys into `ROADMAP.md` / `PLAN.md` / `BUG.md` / `TWEAK.md` / `REFINE.md` / `REWORK.md` / `ADOPT.md` / `ITERATE.md` / `SANDBOX.md` / issue bodies. The workflow appends **Next** when a pipeline skill finishes.
 3. Remote tracker remains authoritative for status **except** for `markdown` provider, where issue files are authoritative.
+
+With `linear`, set **Mirror to markdown** to false unless the repo asks for a mirror. Linear is the only status store.
 
 When **Mirror to markdown** is false, the remote tracker is the *only* continuity
 store: every key, status change, artifact, and **Next** must be written into the
