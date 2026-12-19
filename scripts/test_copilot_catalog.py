@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lock catalogue ceilings: Gemini 4 Neon, and GPT-6.3 Astra after GPT-6.2 Sol."""
+"""Lock catalogue ceilings and mid ranks: Gemini 4 Neon, Gemini Helium, and GPT-6.3 Astra after GPT-6.2 Sol."""
 
 from __future__ import annotations
 
@@ -34,9 +34,14 @@ CODEX_HIGH = "| 1 | OpenAI | GPT-6.2 Sol | `gpt-6.2-sol` | `gpt-6.1-sol` |"
 CODEX_MID = "| 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra` | `gpt-6-sol` |"
 CODEX_LOW = "| 1 | OpenAI | GPT-6 Luna | `gpt-6-luna` | `gpt-5.6-luna` |"
 COPILOT_MID = "| 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra`; efficient workhorse |"
+COPILOT_MID_HELIUM = "| 2 | Google | Gemini Helium | `gemini-helium`; when GPT-6.1 Terra is absent |"
+COPILOT_MID_SOL = "| 3 | OpenAI | GPT-6 Sol | when GPT-6.1 Terra and Gemini Helium are absent |"
+COPILOT_MID_SONNET = "| 4 | Anthropic | Claude Sonnet 5.5 | when the OpenAI and Google rows are absent |"
 COPILOT_LOW = "| 1 | OpenAI | GPT-6 Luna | value worker |"
 GENERAL_SOL = "| 2 | OpenAI | GPT-6.2 Sol | `gpt-6.2-sol`, `gpt-6.1-sol` |"
 GENERAL_TERRA = "| 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra` |"
+GENERAL_HELIUM = "| 2 | Google | Gemini Helium | `gemini-helium`, `gemini-4-hydrogen` |"
+GENERAL_MID_SOL = "| 3 | OpenAI | GPT-6 Sol | `gpt-6-sol` |"
 GENERAL_LUNA = "| 1 | OpenAI | GPT-6 Luna | `gpt-6-luna`, `gpt-5.6-luna` |"
 INDEX_NEON = (
     "Gemini 4 Neon** (`gemini-4-neon`, fallback `gemini-4-carbon`) "
@@ -102,6 +107,10 @@ def main() -> int:
     check("GPT-6.2 Astra" not in copilot, "github-copilot.md does not keep GPT-6.2 Astra as the ceiling name")
     check("GPT-6 Astra" not in copilot, "github-copilot.md does not name GPT-6 Astra")
     check(COPILOT_MID in copilot, "mid rank 1 stays GPT-6.1 Terra")
+    check(COPILOT_MID_HELIUM in copilot, "mid rank 2 is Gemini Helium")
+    check(COPILOT_MID_SOL in copilot, "mid rank 3 is GPT-6 Sol")
+    check(COPILOT_MID_SONNET in copilot, "mid rank 4 is Claude Sonnet 5.5")
+    check(copilot.count("`gemini-helium`") == 1, "gemini-helium appears once")
     check(COPILOT_LOW in copilot, "low rank 1 stays GPT-6 Luna")
     check(RANK2 in copilot, "high rank 2 is GPT-6.2 Sol")
     check(RANK3 in copilot, "high rank 3 is Gemini 4 Neon with a Carbon fallback")
@@ -119,6 +128,11 @@ def main() -> int:
     check(GENERAL_NEON in general, "general.md high row 5 is Gemini 4 Neon with a Carbon fallback")
     check(GENERAL_SOL in general, "general.md high rank 2 stays GPT-6.2 Sol")
     check(GENERAL_TERRA in general, "general.md mid rank 1 stays GPT-6.1 Terra")
+    check(GENERAL_HELIUM in general, "general.md mid rank 2 is Gemini Helium with a Hydrogen fallback")
+    check(GENERAL_MID_SOL in general, "general.md mid rank 3 is GPT-6 Sol")
+    check("Gemini 3.8 Flash" not in general, "general.md does not prefer Gemini 3.8 Flash")
+    check("gemini-3.8-flash" not in general, "general.md does not contain gemini-3.8-flash")
+    check("gemini-3.6-flash" not in general, "general.md does not contain gemini-3.6-flash")
     check(GENERAL_LUNA in general, "general.md low rank 1 stays GPT-6 Luna")
     check(ASTRA_SLUG in general, "general.md names gpt-6.3-astra")
     check(ASTRA_PRIOR in general, "general.md keeps gpt-6.2-astra as the prior slug")
@@ -159,6 +173,8 @@ def main() -> int:
         text = path.read_text()
         check("gemini-4-carbon" not in text, f"{path.name} does not gain gemini-4-carbon")
         check("gemini-4-neon" not in text, f"{path.name} does not gain gemini-4-neon")
+        check("gemini-helium" not in text, f"{path.name} does not gain gemini-helium")
+        check("Gemini Helium" not in text, f"{path.name} does not gain Gemini Helium")
         check("MAI Code 2" not in text, f"{path.name} does not gain MAI Code 2")
         check("Gemini 4 Argon" not in text, f"{path.name} does not name Argon as a Copilot ceiling")
 

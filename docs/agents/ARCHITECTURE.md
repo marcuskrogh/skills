@@ -15,4 +15,4 @@
 - Branch: cursor/gemini-helium-catalog-2592
 
 ## Next
-`/implement MD-1` — apply the Helium catalogue rows and lock tests
+`/test MD-1` — lock the Helium catalogue ranks against the pass criteria

@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Type | Task |
-| Status | To Do |
+| Status | In Progress |
 | Parent | |
 | Children | MD-2, MD-3 |
 | Artifact | PLAN.md |
@@ -32,3 +32,8 @@ Next: `/architect MD-1`
 ARCHITECTURE.md recorded on the delivery branch. Shape stamp: catalogue tables and lock scripts only.
 
 Next: `/implement MD-1`
+
+### 2026-12-19
+Implement built. Copilot mid rank 2 and General mid rank 2 now prefer Gemini Helium (`gemini-helium`). GPT-6.1 Terra stays mid rank 1. Gemini 4 Neon stays the high Google ceiling. Catalogue lock tests passed.
+
+Next: `/test MD-1`

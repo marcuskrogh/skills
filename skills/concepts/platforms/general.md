@@ -24,8 +24,8 @@ Hard exclusions (Fable 5, Haiku) live in the catalog index.
 | Rank | Provider | Model | Prefer / map to |
 |------|----------|-------|-----------------|
 | 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra` |
-| 2 | OpenAI | GPT-6 Sol | `gpt-6-sol` |
-| 3 | Google | Gemini 3.8 Flash | `gemini-3.8-flash`, `gemini-3.6-flash` |
+| 2 | Google | Gemini Helium | `gemini-helium`, `gemini-4-hydrogen` |
+| 3 | OpenAI | GPT-6 Sol | `gpt-6-sol` |
 | 4 | Anthropic | Claude Sonnet 5.5 | `claude-sonnet-5-5`, `sonnet`, `claude-sonnet-5` |
 | 5 | Alibaba | Qwen3.8-Max | `qwen3.8-max`, `qwen3-coder` |
 | 6 | Meta | Muse Spark 1.3 | `muse-spark-1.3`, `meta/muse-spark-1.3`, `llama-4-maverick` |

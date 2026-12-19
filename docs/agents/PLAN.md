@@ -11,7 +11,7 @@
 - Out: `skills/concepts/platforms/cursor.md`, `claude-code.md`, `codex.md`. Do not add Claude Fable 5 or Claude Haiku. Do not add Gemini 4 Hydrogen as a Copilot ranked or fallback slug; Copilot locks currently omit Hydrogen.
 - Copilot slug: `gemini-helium`, matching the existing `gemini-4-neon` picker convention.
 - Copilot mid order after the change: rank 1 GPT-6.1 Terra (`$1/$5`), rank 2 Gemini Helium (`$1.50/$7.50`), rank 3 GPT-6 Sol (`$2/$10`), rank 4 Claude Sonnet 5.5 (`$2/$10`).
-- General mid order after the change: rank 1 GPT-6.1 Terra, rank 2 Gemini Helium with fallback `gemini-4-hydrogen`, rank 3 GPT-6 Sol, rank 4 Claude Sonnet 5.5, then the remaining General rows shifted down by one.
+- General mid order after the change: rank 1 GPT-6.1 Terra, rank 2 Gemini Helium with fallback `gemini-4-hydrogen`, rank 3 GPT-6 Sol, rank 4 Claude Sonnet 5.5. Qwen and Muse stay at ranks 5 and 6 because Helium replaces the Flash row and Sol moves from rank 2 to rank 3.
 - Cost split on Copilot stays Luna / GPT-6.1 Terra / Grok then GPT-6.2 Sol. Moderate work still prefers Terra.
 - `PLATFORM-CATALOGS.md` keeps Gemini 4 Neon as the preferred capability ceiling. Helium is a mid pick, not a new ceiling.
 - Copilot install extract keeps GPT-6.1 Terra for moderate work.
@@ -72,6 +72,6 @@
 - PR: https://github.com/marcuskrogh/skills/pull/79
 
 ## Next
-`/implement MD-1` — apply the Helium catalogue rows and lock tests
+`/test MD-1` — lock the Helium catalogue ranks against the pass criteria
 - Classification: tweak
 - Workflow: delta-fast
