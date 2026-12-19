@@ -72,6 +72,6 @@
 - PR: https://github.com/marcuskrogh/skills/pull/79
 
 ## Next
-`/test MD-1` — lock the Helium catalogue ranks against the pass criteria
+`/review MD-1` — review the Helium catalogue diff on the delivery PR
 - Classification: tweak
 - Workflow: delta-fast

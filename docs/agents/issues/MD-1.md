@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Type | Task |
-| Status | In Progress |
+| Status | In Review |
 | Parent | |
 | Children | MD-2, MD-3 |
 | Artifact | PLAN.md |
@@ -37,3 +37,13 @@ Next: `/implement MD-1`
 Implement built. Copilot mid rank 2 and General mid rank 2 now prefer Gemini Helium (`gemini-helium`). GPT-6.1 Terra stays mid rank 1. Gemini 4 Neon stays the high Google ceiling. Catalogue lock tests passed.
 
 Next: `/test MD-1`
+
+### 2026-12-19
+Testing pass: `python3 scripts/test_copilot_catalog.py`, `python3 scripts/test_pipelines.py`, and `scripts/validate-skills.ps1` passed. Pass-criteria rows are locked in those scripts. CRAP on `scripts/test_copilot_catalog.py` `main` is a flat check list (complexity 8); no extract. Working surfaces: none.
+
+Next: `/restructure MD-1`
+
+### 2026-12-19
+Restructure: catalogue tables and lock scripts keep the existing shape. No catalog breach in the changed hunks.
+
+Next: `/review MD-1`

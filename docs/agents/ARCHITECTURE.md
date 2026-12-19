@@ -15,4 +15,4 @@
 - Branch: cursor/gemini-helium-catalog-2592
 
 ## Next
-`/test MD-1` — lock the Helium catalogue ranks against the pass criteria
+`/review MD-1` — review the Helium catalogue diff on the delivery PR
