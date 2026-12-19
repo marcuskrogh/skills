@@ -7,7 +7,7 @@
 | Parent | MD-1 |
 | Children | |
 | Artifact | PLAN.md |
-| PR | |
+| PR | https://github.com/marcuskrogh/skills/pull/79 |
 | Created | 2026-12-19 |
 
 ## Summary

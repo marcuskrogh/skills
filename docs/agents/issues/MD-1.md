@@ -7,7 +7,7 @@
 | Parent | |
 | Children | MD-2, MD-3 |
 | Artifact | PLAN.md |
-| PR | |
+| PR | https://github.com/marcuskrogh/skills/pull/79 |
 | Created | 2026-12-19 |
 
 ## Summary
@@ -23,3 +23,12 @@ Add Gemini Helium (`gemini-helium`) to the GitHub Copilot and General mid-capabi
 
 ### 2026-12-19
 Definition started from the daily catalogue update. Alignment used the verified 2026-12-18 facts in the request.
+
+PLAN.md written. Class tweak, template delta-fast. Branch `cursor/gemini-helium-catalog-2592`. PR https://github.com/marcuskrogh/skills/pull/79
+
+Next: `/architect MD-1`
+
+### 2026-12-19
+ARCHITECTURE.md recorded on the delivery branch. Shape stamp: catalogue tables and lock scripts only.
+
+Next: `/implement MD-1`

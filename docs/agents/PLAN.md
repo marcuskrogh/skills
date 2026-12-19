@@ -69,6 +69,9 @@
 - Task: MD-1
 - Sub-tasks: MD-2, MD-3
 - Branch: cursor/gemini-helium-catalog-2592
-- PR: (pending)
+- PR: https://github.com/marcuskrogh/skills/pull/79
+
+## Next
+`/implement MD-1` — apply the Helium catalogue rows and lock tests
 - Classification: tweak
 - Workflow: delta-fast
