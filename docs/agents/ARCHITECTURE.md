@@ -15,4 +15,4 @@
 - Branch: cursor/gemini-helium-catalog-2592
 
 ## Next
-`/review MD-1` — review the Helium catalogue diff on the delivery PR
+`/ship MD-1` — merge the CLEAN catalogue PR

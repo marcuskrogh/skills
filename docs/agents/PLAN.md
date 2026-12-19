@@ -72,6 +72,6 @@
 - PR: https://github.com/marcuskrogh/skills/pull/79
 
 ## Next
-`/review MD-1` — review the Helium catalogue diff on the delivery PR
+`/ship MD-1` — merge the CLEAN catalogue PR
 - Classification: tweak
 - Workflow: delta-fast
