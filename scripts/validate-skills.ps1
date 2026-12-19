@@ -643,7 +643,8 @@ function Test-SectionLists {
 function Get-LockedGeneralRows {
     return @(
         @{ Prefer = 'glm-5.3'; StaleSlug = 'glm-5.2'; StaleDisplay = '| GLM-5.2 |' },
-        @{ Prefer = 'gemini-3.8-flash'; StaleSlug = 'gemini-3.6-flash'; StaleDisplay = '| Gemini 3.6 Flash |' },
+        @{ Prefer = 'gemini-helium'; StaleSlug = 'gemini-3.8-flash'; StaleDisplay = '| Gemini 3.8 Flash |' },
+        @{ Prefer = 'gemini-helium'; StaleSlug = 'gemini-3.6-flash'; StaleDisplay = '| Gemini 3.6 Flash |' },
         @{ Prefer = 'qwen3.8-max'; StaleSlug = 'qwen3-coder'; StaleDisplay = '| Qwen3-Coder |' },
         @{ Prefer = 'muse-spark-1.3'; StaleSlug = 'llama-4-maverick'; StaleDisplay = '| Llama 4 Maverick |' }
     )
@@ -719,7 +720,8 @@ function Test-CopilotCatalog {
         Test-SectionOmits -Section $copilotText -Needle $retired -FailLabel "github-copilot.md still names $retired" -OkLabel "github-copilot.md omits $retired"
     }
     $midPart = Get-HeadingSlice -Text $copilotText -StartHeading '## Mid-capability' -EndHeading '## Low-capability' -Fallback ''
-    Test-SectionLists -Section $midPart -FailPrefix 'github-copilot.md mid section must list ' -OkPrefix 'github-copilot.md mid lists ' -Needles @('GPT-6.1 Terra', 'Claude Sonnet 5.5')
+    Test-SectionLists -Section $midPart -FailPrefix 'github-copilot.md mid section must list ' -OkPrefix 'github-copilot.md mid lists ' -Needles @('GPT-6.1 Terra', 'Gemini Helium', 'Claude Sonnet 5.5')
+    Test-NeedleCount -Section $copilotText -Needle 'gemini-helium' -Expected 1 -Label 'github-copilot.md names gemini-helium once'
     $lowPart = Get-HeadingSlice -Text $copilotText -StartHeading '## Low-capability' -EndHeading '' -Fallback ''
     if ($lowPart.IndexOf('GPT-6 Luna') -lt 0) {
         Write-Host "FAIL: github-copilot.md low section must list GPT-6 Luna"
@@ -924,9 +926,9 @@ function Test-PromotedSonnet55 {
     $copilotText = Get-CatalogText -Path (Join-Path $PlatformsDir "github-copilot.md")
     if ($null -ne $copilotText) {
         Test-PickerSonnetMid -Text $copilotText -Label 'github-copilot.md' -ForbidSlugColumn `
-            -RankRow '| 3 | Anthropic | Claude Sonnet 5.5 | when the OpenAI rows are absent |' `
-            -RankFail 'github-copilot.md mid rank 3 must list ' `
-            -RankOk 'github-copilot.md mid rank 3 lists '
+            -RankRow '| 4 | Anthropic | Claude Sonnet 5.5 | when the OpenAI and Google rows are absent |' `
+            -RankFail 'github-copilot.md mid rank 4 must list ' `
+            -RankOk 'github-copilot.md mid rank 4 lists '
     }
 
     $generalText = Get-CatalogText -Path (Join-Path $PlatformsDir "general.md")
@@ -979,7 +981,10 @@ function Test-PromotedGpt62Sol {
             '| 4 | Anthropic | Claude Opus 5.5 | ceiling after Gemini 4 Neon is insufficient |'
         )
         Test-SectionLists -Section $mid -FailPrefix 'github-copilot.md mid rank 2 must list ' -OkPrefix 'github-copilot.md mid rank 2 lists ' -Needles @(
-            '| 2 | OpenAI | GPT-6 Sol | when GPT-6.1 Terra is absent |'
+            '| 2 | Google | Gemini Helium | `gemini-helium`; when GPT-6.1 Terra is absent |'
+        )
+        Test-SectionLists -Section $mid -FailPrefix 'github-copilot.md mid rank 3 must list ' -OkPrefix 'github-copilot.md mid rank 3 lists ' -Needles @(
+            '| 3 | OpenAI | GPT-6 Sol | when GPT-6.1 Terra and Gemini Helium are absent |'
         )
         Test-FileContains -Path (Join-Path $PlatformsDir "github-copilot.md") -Needle 'Opus 5.5 and GPT-6.3 Astra' -Label 'github-copilot.md names GPT-6.3 Astra as a ceiling'
         Test-FileContains -Path (Join-Path $PlatformsDir "github-copilot.md") -Needle 'Pass `gpt-6.3-astra` only after `gpt-6.2-sol` is insufficient' -Label 'github-copilot.md passes gpt-6.3-astra only after gpt-6.2-sol'
@@ -1003,11 +1008,13 @@ function Test-PromotedGpt62Sol {
             '| 6 | Anthropic | Claude Opus 5.5 | `claude-opus-5-5`, `claude-opus-5` — ceiling; worse efficiency than Grok or GPT-6.2 Sol |'
         )
         Test-SectionLists -Section $mid -FailPrefix 'general.md mid rank 2 must list ' -OkPrefix 'general.md mid rank 2 lists ' -Needles @(
-            '| 2 | OpenAI | GPT-6 Sol | `gpt-6-sol` |'
+            '| 2 | Google | Gemini Helium | `gemini-helium`, `gemini-4-hydrogen` |'
         )
         Test-SectionLists -Section $mid -FailPrefix 'general.md mid rank 3 must list ' -OkPrefix 'general.md mid rank 3 lists ' -Needles @(
-            '| 3 | Google | Gemini 3.8 Flash | `gemini-3.8-flash`, `gemini-3.6-flash` |'
+            '| 3 | OpenAI | GPT-6 Sol | `gpt-6-sol` |'
         )
+        Test-SectionOmits -Section $generalText -Needle 'gemini-3.8-flash' -FailLabel 'general.md still names gemini-3.8-flash beside gemini-helium' -OkLabel 'general.md does not name gemini-3.8-flash'
+        Test-SectionOmits -Section $generalText -Needle 'Gemini 3.8 Flash' -FailLabel 'general.md still names Gemini 3.8 Flash' -OkLabel 'general.md does not name Gemini 3.8 Flash'
         Test-FileContains -Path (Join-Path $PlatformsDir "general.md") -Needle 'Do not start on Gemini 4 Neon, GPT-6.3 Astra, or Opus' -Label 'general.md does not start on the Neon ceiling'
         Test-FileContains -Path (Join-Path $PlatformsDir "general.md") -Needle 'Astra (`gpt-6.3-astra`) only after `gpt-6.2-sol` is insufficient' -Label 'general.md passes gpt-6.3-astra only after gpt-6.2-sol'
         Test-FileContains -Path (Join-Path $PlatformsDir "general.md") -Needle '`gpt-6.2-astra` is the prior Astra slug' -Label 'general.md keeps gpt-6.2-astra as the prior slug'
@@ -1042,6 +1049,7 @@ function Test-PromotedGpt62Sol {
         $closedText = Get-CatalogText -Path $closedPath
         if ($null -ne $closedText) {
             Test-SectionOmits -Section $closedText -Needle 'gemini-4-argon' -FailLabel "$closed must not gain gemini-4-argon" -OkLabel "$closed does not list gemini-4-argon"
+            Test-SectionOmits -Section $closedText -Needle 'gemini-helium' -FailLabel "$closed must not gain gemini-helium" -OkLabel "$closed does not list gemini-helium"
         }
     }
 }

@@ -33,8 +33,9 @@ accepts. If no catalog slug is in the enum, keep the work on the manager.
 | Rank | Provider | Model | Prefer |
 |------|----------|-------|--------|
 | 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra`; efficient workhorse |
-| 2 | OpenAI | GPT-6 Sol | when GPT-6.1 Terra is absent |
-| 3 | Anthropic | Claude Sonnet 5.5 | when the OpenAI rows are absent |
+| 2 | Google | Gemini Helium | `gemini-helium`; when GPT-6.1 Terra is absent |
+| 3 | OpenAI | GPT-6 Sol | when GPT-6.1 Terra and Gemini Helium are absent |
+| 4 | Anthropic | Claude Sonnet 5.5 | when the OpenAI and Google rows are absent |
 
 ## Low-capability (ranked)
 
