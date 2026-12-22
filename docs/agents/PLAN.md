@@ -70,4 +70,4 @@
 - Workflow: delta-fast
 
 ## Next
-`/implement MD-1` — apply the 5.6 prefer slugs on the delivery branch
+`/test MD-1` — lock the 5.6 prefer slugs against the pass criteria

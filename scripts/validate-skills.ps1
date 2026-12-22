@@ -170,6 +170,8 @@ if (-not (Test-Path $ConceptsDir)) {
     } else {
         $claudeText = Get-Content -Path $claudePlatform -Raw
         $claudeAllowed = @(
+            'claude-opus-5-6',
+            'claude-sonnet-5-6',
             'claude-opus-5-5',
             'claude-sonnet-5-5',
             'claude-opus-5',
@@ -461,7 +463,7 @@ foreach ($gf in $globalLangFiles) {
         }
     }
     if ($gf -match 'global-CLAUDE\.block\.md$') {
-        foreach ($spawnNeed in @('claude-opus-5-5', 'claude-sonnet-5-5', 'inherit', 'CONCEPT_DELEGATION', 'claude-code.md')) {
+        foreach ($spawnNeed in @('claude-opus-5-6', 'claude-sonnet-5-6', 'inherit', 'CONCEPT_DELEGATION', 'claude-code.md')) {
             if ($gText.IndexOf($spawnNeed) -lt 0) {
                 Write-Host "FAIL: $gf must contain '$spawnNeed' (Claude Code spawn contract)"
                 $script:errors++
@@ -675,9 +677,10 @@ function Test-GeneralLockedRows {
 function Test-ClaudeCodeCatalog {
     param([string]$ClaudePlatform)
 
-    Test-FileContains -Path $ClaudePlatform -Needle '`claude-opus-5-5`' -Label "claude-code.md prefer claude-opus-5-5"
+    Test-FileContains -Path $ClaudePlatform -Needle '`claude-opus-5-6`' -Label "claude-code.md prefer claude-opus-5-6"
     Test-FileContains -Path $ClaudePlatform -Needle '`opus`' -Label "claude-code.md prefer alias opus"
-    Test-FileContains -Path $ClaudePlatform -Needle '`claude-opus-5`' -Label "claude-code.md fallback claude-opus-5"
+    Test-FileContains -Path $ClaudePlatform -Needle '`claude-opus-5-5`' -Label "claude-code.md fallback claude-opus-5-5"
+    Test-FileContains -Path $ClaudePlatform -Needle '`claude-opus-5`' -Label "claude-code.md older fallback claude-opus-5"
     Test-FileContains -Path $ClaudePlatform -Needle 'fable' -Label "claude-code.md forbids fable"
     Test-FileContains -Path $ClaudePlatform -Needle 'haiku' -Label "claude-code.md forbids haiku"
     if (Test-Path $ClaudePlatform) {
@@ -700,7 +703,7 @@ function Test-CopilotCatalog {
     if (-not (Test-Path $CopilotPlatform)) { return }
     $copilotText = Get-Content -Path $CopilotPlatform -Raw
     $highPart = Get-HeadingSlice -Text $copilotText -StartHeading '## High-capability' -EndHeading '## Mid-capability' -Fallback '' -OnMissingEnd FromStart
-    Test-SectionLists -Section $highPart -FailPrefix 'github-copilot.md high section must list ' -OkPrefix 'github-copilot.md high lists ' -Needles @('Grok 4.7', 'GPT-6.2 Sol', 'Gemini 4 Neon', 'Claude Opus 5.5')
+    Test-SectionLists -Section $highPart -FailPrefix 'github-copilot.md high section must list ' -OkPrefix 'github-copilot.md high lists ' -Needles @('Grok 4.7', 'GPT-6.2 Sol', 'Gemini 4 Neon', 'Claude Opus 5.6')
     Test-NeedleCount -Section $copilotText -Needle 'gemini-4-neon' -Expected 1 -Label 'github-copilot.md names gemini-4-neon once'
     Test-NeedleCount -Section $copilotText -Needle 'gemini-4-carbon' -Expected 1 -Label 'github-copilot.md keeps gemini-4-carbon as the fallback slug'
     Test-NeedleCount -Section $copilotText -Needle 'gemini-4-argon' -Expected 0 -Label 'github-copilot.md omits gemini-4-argon'
@@ -720,7 +723,7 @@ function Test-CopilotCatalog {
         Test-SectionOmits -Section $copilotText -Needle $retired -FailLabel "github-copilot.md still names $retired" -OkLabel "github-copilot.md omits $retired"
     }
     $midPart = Get-HeadingSlice -Text $copilotText -StartHeading '## Mid-capability' -EndHeading '## Low-capability' -Fallback ''
-    Test-SectionLists -Section $midPart -FailPrefix 'github-copilot.md mid section must list ' -OkPrefix 'github-copilot.md mid lists ' -Needles @('GPT-6.1 Terra', 'Gemini Helium', 'Claude Sonnet 5.5')
+    Test-SectionLists -Section $midPart -FailPrefix 'github-copilot.md mid section must list ' -OkPrefix 'github-copilot.md mid lists ' -Needles @('GPT-6.1 Terra', 'Gemini Helium', 'Claude Sonnet 5.6')
     Test-NeedleCount -Section $copilotText -Needle 'gemini-helium' -Expected 1 -Label 'github-copilot.md names gemini-helium once'
     $lowPart = Get-HeadingSlice -Text $copilotText -StartHeading '## Low-capability' -EndHeading '' -Fallback ''
     if ($lowPart.IndexOf('GPT-6 Luna') -lt 0) {
@@ -751,7 +754,7 @@ function Get-InventBannedSlugs {
 
 function Test-InventBanContract {
     $slugs = @(Get-InventBannedSlugs)
-    foreach ($dropped in @('sonnet-5-5', 'claude-sonnet-5-5')) {
+    foreach ($dropped in @('sonnet-5-5', 'claude-sonnet-5-5', 'sonnet-5-6', 'claude-sonnet-5-6')) {
         if ($slugs -contains $dropped) {
             Write-Host "FAIL: validate-skills.ps1 invent-ban list must drop $dropped"
             $script:errors++
@@ -768,13 +771,13 @@ function Test-InventBanContract {
         }
     }
     $inventPhrase = 'do not ' + 'invent'
-    $sonnetLabel = 'Sonnet ' + '5.5'
+    $sonnetLabel = 'Sonnet ' + '5.6'
     $inventSuccessLines = @(Select-String -Path $PSCommandPath -Pattern $inventPhrase | Where-Object { $_.Line -match 'Write-Host' })
     if ($inventSuccessLines.Count -ne 1 -or $inventSuccessLines[0].Line.IndexOf($sonnetLabel) -ge 0) {
-        Write-Host "FAIL: validate-skills.ps1 success line must not call Sonnet 5.5 invented"
+        Write-Host "FAIL: validate-skills.ps1 success line must not call Sonnet 5.6 invented"
         $script:errors++
     } else {
-        Write-Host "OK: validate-skills.ps1 success line does not call Sonnet 5.5 invented"
+        Write-Host "OK: validate-skills.ps1 success line does not call Sonnet 5.6 invented"
     }
 }
 
@@ -854,11 +857,11 @@ function Test-NeedleCount {
 function Test-HighStaysOpus {
     param([string]$Section, [string]$Label)
 
-    if ($Section.IndexOf('Claude Opus 5.5') -lt 0 -or $Section.IndexOf('Claude Sonnet') -ge 0) {
-        Write-Host "FAIL: $Label high section must stay Claude Opus 5.5"
+    if ($Section.IndexOf('Claude Opus 5.6') -lt 0 -or $Section.IndexOf('Claude Sonnet') -ge 0) {
+        Write-Host "FAIL: $Label high section must stay Claude Opus 5.6"
         $script:errors++
     } else {
-        Write-Host "OK: $Label high section stays Claude Opus 5.5"
+        Write-Host "OK: $Label high section stays Claude Opus 5.6"
     }
 }
 
@@ -887,8 +890,8 @@ function Test-PickerSonnetMid {
     $mid = Get-HeadingSlice -Text $Text -StartHeading '## Mid-capability' -EndHeading '## Low-capability' -Fallback ''
     $low = Get-HeadingSlice -Text $Text -StartHeading '## Low-capability' -EndHeading '' -Fallback ''
     Test-HighStaysOpus -Section $high -Label $Label
-    Test-NeedleCount -Section $mid -Needle 'Claude Sonnet 5.5' -Expected 1 -Label "$Label mid names Claude Sonnet 5.5 once"
-    Test-NeedleCount -Section $low -Needle 'Claude Sonnet 5.5' -Expected 0 -Label "$Label low omits Claude Sonnet 5.5"
+    Test-NeedleCount -Section $mid -Needle 'Claude Sonnet 5.6' -Expected 1 -Label "$Label mid names Claude Sonnet 5.6 once"
+    Test-NeedleCount -Section $low -Needle 'Claude Sonnet 5.6' -Expected 0 -Label "$Label low omits Claude Sonnet 5.6"
     Test-SectionLists -Section $mid -FailPrefix $RankFail -OkPrefix $RankOk -Needles @($RankRow)
     if ($ForbidSlugColumn) {
         Test-SectionOmits -Section $mid -Needle '| Slug |' -FailLabel "$Label mid section must not gain a slug column" -OkLabel "$Label mid section has no slug column"
@@ -906,7 +909,7 @@ function Test-PromotedSonnet55 {
         $low = Get-HeadingSlice -Text $claudeText -StartHeading '## Low-capability' -EndHeading '' -Fallback ''
         Test-HighStaysOpus -Section $high -Label 'claude-code.md'
         Test-FileContains -Path $claudePath -Needle 'Anthropic-only' -Label 'claude-code.md stays Anthropic-only'
-        Test-FileContains -Path $claudePath -Needle 'Sonnet 5.5 for Routine and Moderate' -Label 'claude-code.md cost split names Sonnet 5.5 for Routine and Moderate'
+        Test-FileContains -Path $claudePath -Needle 'Sonnet 5.6 for Routine and Moderate' -Label 'claude-code.md cost split names Sonnet 5.6 for Routine and Moderate'
         foreach ($pair in @(
                 @{ Name = 'mid'; Section = $mid },
                 @{ Name = 'low'; Section = $low }
@@ -914,9 +917,10 @@ function Test-PromotedSonnet55 {
             $sectionName = $pair.Name
             $section = $pair.Section
             Test-SectionLists -Section $section -FailPrefix "claude-code.md $sectionName must list " -OkPrefix "claude-code.md $sectionName lists " -Needles @(
-                'Claude Sonnet 5.5',
-                '`claude-sonnet-5-5`',
+                'Claude Sonnet 5.6',
+                '`claude-sonnet-5-6`',
                 '`sonnet`',
+                '`claude-sonnet-5-5`',
                 '`claude-sonnet-5`'
             )
             Test-SectionOmits -Section $section -Needle 'claude-sonnet-4-6' -FailLabel "claude-code.md $sectionName still falls back to claude-sonnet-4-6" -OkLabel "claude-code.md $sectionName does not fall back to claude-sonnet-4-6"
@@ -926,7 +930,7 @@ function Test-PromotedSonnet55 {
     $copilotText = Get-CatalogText -Path (Join-Path $PlatformsDir "github-copilot.md")
     if ($null -ne $copilotText) {
         Test-PickerSonnetMid -Text $copilotText -Label 'github-copilot.md' -ForbidSlugColumn `
-            -RankRow '| 4 | Anthropic | Claude Sonnet 5.5 | when the OpenAI and Google rows are absent |' `
+            -RankRow '| 4 | Anthropic | Claude Sonnet 5.6 | when the OpenAI and Google rows are absent |' `
             -RankFail 'github-copilot.md mid rank 4 must list ' `
             -RankOk 'github-copilot.md mid rank 4 lists '
     }
@@ -934,7 +938,7 @@ function Test-PromotedSonnet55 {
     $generalText = Get-CatalogText -Path (Join-Path $PlatformsDir "general.md")
     if ($null -ne $generalText) {
         Test-PickerSonnetMid -Text $generalText -Label 'general.md' `
-            -RankRow '| 4 | Anthropic | Claude Sonnet 5.5 | `claude-sonnet-5-5`, `sonnet`, `claude-sonnet-5` |' `
+            -RankRow '| 4 | Anthropic | Claude Sonnet 5.6 | `claude-sonnet-5-6`, `sonnet`, `claude-sonnet-5-5`, `claude-sonnet-5` |' `
             -RankFail 'general.md mid rank 4 must list ' `
             -RankOk 'general.md mid rank 4 lists '
     }
@@ -978,7 +982,7 @@ function Test-PromotedGpt62Sol {
             '| 3 | Google | Gemini 4 Neon | preferred ceiling (`gemini-4-neon`); fallback `gemini-4-carbon` |'
         )
         Test-SectionLists -Section $high -FailPrefix 'github-copilot.md high rank 4 must list ' -OkPrefix 'github-copilot.md high rank 4 lists ' -Needles @(
-            '| 4 | Anthropic | Claude Opus 5.5 | ceiling after Gemini 4 Neon is insufficient |'
+            '| 4 | Anthropic | Claude Opus 5.6 | ceiling after Gemini 4 Neon is insufficient |'
         )
         Test-SectionLists -Section $mid -FailPrefix 'github-copilot.md mid rank 2 must list ' -OkPrefix 'github-copilot.md mid rank 2 lists ' -Needles @(
             '| 2 | Google | Gemini Helium | `gemini-helium`; when GPT-6.1 Terra is absent |'
@@ -986,7 +990,7 @@ function Test-PromotedGpt62Sol {
         Test-SectionLists -Section $mid -FailPrefix 'github-copilot.md mid rank 3 must list ' -OkPrefix 'github-copilot.md mid rank 3 lists ' -Needles @(
             '| 3 | OpenAI | GPT-6 Sol | when GPT-6.1 Terra and Gemini Helium are absent |'
         )
-        Test-FileContains -Path (Join-Path $PlatformsDir "github-copilot.md") -Needle 'Opus 5.5 and GPT-6.3 Astra' -Label 'github-copilot.md names GPT-6.3 Astra as a ceiling'
+        Test-FileContains -Path (Join-Path $PlatformsDir "github-copilot.md") -Needle 'Opus 5.6 and GPT-6.3 Astra' -Label 'github-copilot.md names GPT-6.3 Astra as a ceiling'
         Test-FileContains -Path (Join-Path $PlatformsDir "github-copilot.md") -Needle 'Pass `gpt-6.3-astra` only after `gpt-6.2-sol` is insufficient' -Label 'github-copilot.md passes gpt-6.3-astra only after gpt-6.2-sol'
         Test-FileContains -Path (Join-Path $PlatformsDir "github-copilot.md") -Needle '`gpt-6.2-astra` is the prior slug' -Label 'github-copilot.md keeps gpt-6.2-astra as the prior slug'
         Test-SectionOmits -Section $copilotText -Needle 'GPT-6.2 Astra' -FailLabel 'github-copilot.md still names GPT-6.2 Astra as the ceiling' -OkLabel 'github-copilot.md does not name GPT-6.2 Astra as the ceiling'
@@ -1005,7 +1009,7 @@ function Test-PromotedGpt62Sol {
         )
         Test-SectionOmits -Section $high -Needle 'gemini-4-argon' -FailLabel 'general.md high still names gemini-4-argon' -OkLabel 'general.md high does not name gemini-4-argon'
         Test-SectionLists -Section $high -FailPrefix 'general.md high rank 6 must list ' -OkPrefix 'general.md high rank 6 lists ' -Needles @(
-            '| 6 | Anthropic | Claude Opus 5.5 | `claude-opus-5-5`, `claude-opus-5` — ceiling; worse efficiency than Grok or GPT-6.2 Sol |'
+            '| 6 | Anthropic | Claude Opus 5.6 | `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5` — ceiling; worse efficiency than Grok or GPT-6.2 Sol |'
         )
         Test-SectionLists -Section $mid -FailPrefix 'general.md mid rank 2 must list ' -OkPrefix 'general.md mid rank 2 lists ' -Needles @(
             '| 2 | Google | Gemini Helium | `gemini-helium`, `gemini-4-hydrogen` |'

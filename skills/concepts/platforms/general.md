@@ -16,7 +16,7 @@ Hard exclusions (Fable 5, Haiku) live in the catalog index.
 | 3 | DeepSeek | DeepSeek V4-Pro | `deepseek-v4-pro`, `deepseek-chat` Pro equivalent |
 | 4 | Z.ai | GLM-5.3 | `glm-5.3`, `glm-5.2` |
 | 5 | Google | Gemini 4 Neon | preferred ceiling (`gemini-4-neon`); fallback `gemini-4-carbon` |
-| 6 | Anthropic | Claude Opus 5.5 | `claude-opus-5-5`, `claude-opus-5` — ceiling; worse efficiency than Grok or GPT-6.2 Sol |
+| 6 | Anthropic | Claude Opus 5.6 | `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5` — ceiling; worse efficiency than Grok or GPT-6.2 Sol |
 | 7 | Moonshot | Kimi K3 | `kimi-k3`, `kimi-k3-high`, K2.6 if K3 unavailable |
 
 ## Mid-capability (ranked)
@@ -26,7 +26,7 @@ Hard exclusions (Fable 5, Haiku) live in the catalog index.
 | 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra` |
 | 2 | Google | Gemini Helium | `gemini-helium`, `gemini-4-hydrogen` |
 | 3 | OpenAI | GPT-6 Sol | `gpt-6-sol` |
-| 4 | Anthropic | Claude Sonnet 5.5 | `claude-sonnet-5-5`, `sonnet`, `claude-sonnet-5` |
+| 4 | Anthropic | Claude Sonnet 5.6 | `claude-sonnet-5-6`, `sonnet`, `claude-sonnet-5-5`, `claude-sonnet-5` |
 | 5 | Alibaba | Qwen3.8-Max | `qwen3.8-max`, `qwen3-coder` |
 | 6 | Meta | Muse Spark 1.3 | `muse-spark-1.3`, `meta/muse-spark-1.3`, `llama-4-maverick` |
 

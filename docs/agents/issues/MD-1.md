@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Type | Task |
-| Status | To Do |
+| Status | In Progress |
 | Parent | |
 | Children | MD-2, MD-3 |
 | Artifact | PLAN.md |
@@ -29,3 +29,6 @@ Plan approved by the standing daily catalogue routine. Next: `/architect MD-1`
 
 ### 2026-12-22
 Architecture recorded at `docs/agents/ARCHITECTURE.md`. Next: `/implement MD-1`
+
+### 2026-12-22
+Implemented 5.6 prefer slugs with 5.5 fallbacks. Catalogue lock tests passed. Next: `/test MD-1`
