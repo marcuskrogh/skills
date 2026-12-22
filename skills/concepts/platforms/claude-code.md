@@ -11,13 +11,13 @@ pickers, Fable, and Haiku bill outside the subscription — never select them.
 
 **Provable subscription slugs.** Only slugs listed in the tables below are
 legal. CLI aliases (`opus`, `sonnet`) resolve to the same subscription rows
-when the harness accepts them; prefer full IDs (`claude-opus-5-5`,
-`claude-sonnet-5-5`) when pinning spawns.
+when the harness accepts them; prefer full IDs (`claude-opus-5-6`,
+`claude-sonnet-5-6`) when pinning spawns.
 
 When the harness exposes a `model` parameter on sub-agent / Task calls, pass
 an explicit allowlisted slug on every spawn of every type. Never omit `model`
 and never pass `inherit` — omission lets the platform pick an API-priced
-default. **Cost split:** Sonnet 5.5 for Routine and Moderate; Opus 5.5 for
+default. **Cost split:** Sonnet 5.6 for Routine and Moderate; Opus 5.6 for
 Demanding / manager. This harness is Anthropic-only, so the efficient Grok /
 Sol / Terra picks are unavailable. Opus is the ceiling here, not the
 cross-platform efficiency rank.
@@ -35,12 +35,13 @@ manager.
 
 | Role | Slug |
 |------|------|
-| High / manager / Demanding worker | `claude-opus-5-5` |
-| Mid / Moderate worker | `claude-sonnet-5-5` |
-| Low / Routine worker | `claude-sonnet-5-5` |
+| High / manager / Demanding worker | `claude-opus-5-6` |
+| Mid / Moderate worker | `claude-sonnet-5-6` |
+| Low / Routine worker | `claude-sonnet-5-6` |
 
-Row fallbacks when the prefer slug is absent from the enum: `claude-opus-5`
-(Demanding), `claude-sonnet-5` (Routine / Moderate). No other slug is legal.
+Row fallbacks when the prefer slug is absent from the enum: `claude-opus-5-5`,
+then `claude-opus-5` (Demanding); `claude-sonnet-5-5`, then `claude-sonnet-5`
+(Routine / Moderate). No other slug is legal.
 Off-allowlist, `inherit`, or omit → remap to the row for the scored category,
 then spawn.
 
@@ -48,16 +49,16 @@ then spawn.
 
 | Rank | Provider | Model | Slug / alias (prefer) | Fallback |
 |------|----------|-------|----------------------|----------|
-| 1 | Anthropic | Claude Opus 5.5 | `claude-opus-5-5` / `opus` | `claude-opus-5` |
+| 1 | Anthropic | Claude Opus 5.6 | `claude-opus-5-6` / `opus` | `claude-opus-5-5` / `claude-opus-5` |
 
 ## Mid-capability (ranked)
 
 | Rank | Provider | Model | Slug / alias (prefer) | Fallback |
 |------|----------|-------|----------------------|----------|
-| 1 | Anthropic | Claude Sonnet 5.5 | `claude-sonnet-5-5` / `sonnet` | `claude-sonnet-5` |
+| 1 | Anthropic | Claude Sonnet 5.6 | `claude-sonnet-5-6` / `sonnet` | `claude-sonnet-5-5` / `claude-sonnet-5` |
 
 ## Low-capability (ranked)
 
 | Rank | Provider | Model | Slug / alias (prefer) | Fallback |
 |------|----------|-------|----------------------|----------|
-| 1 | Anthropic | Claude Sonnet 5.5 | `claude-sonnet-5-5` / `sonnet` | `claude-sonnet-5` |
+| 1 | Anthropic | Claude Sonnet 5.6 | `claude-sonnet-5-6` / `sonnet` | `claude-sonnet-5-5` / `claude-sonnet-5` |

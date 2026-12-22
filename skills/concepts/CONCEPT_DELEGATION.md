@@ -83,9 +83,9 @@ fallback). Off-catalog — including a type's default model, `inherit`, or omit 
 remap to that category's top prefer slug, then spawn. If the prefer slug is
 not in the Task `model` enum, pass the other allowlisted slug the enum contains
 (on Cursor: `cursor-grok-4.6-high` when Demanding and that slug is listed,
-else `composer-2.5`; never bare `grok-*`; on Claude Code: `claude-opus-5-5`
-when Demanding with `claude-opus-5` fallback, `claude-sonnet-5-5` otherwise
-with `claude-sonnet-5` fallback). Do not pick a picker slug. When the harness would
+else `composer-2.5`; never bare `grok-*`; on Claude Code: `claude-opus-5-6`
+when Demanding with `claude-opus-5-5` then `claude-opus-5` fallback, `claude-sonnet-5-6` otherwise
+with `claude-sonnet-5-5` then `claude-sonnet-5` fallback). Do not pick a picker slug. When the harness would
 still run an off-catalog model for that type, or no allowlisted slug is in the
 enum, keep the work on the manager.
 

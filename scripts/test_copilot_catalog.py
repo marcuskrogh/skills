@@ -18,10 +18,10 @@ CLOSED = (
 
 RANK2 = "| 2 | OpenAI | GPT-6.2 Sol | efficient OpenAI demanding pick (`gpt-6.2-sol`); fallback `gpt-6.1-sol` |"
 RANK3 = "| 3 | Google | Gemini 4 Neon | preferred ceiling (`gemini-4-neon`); fallback `gemini-4-carbon` |"
-RANK4 = "| 4 | Anthropic | Claude Opus 5.5 | ceiling after Gemini 4 Neon is insufficient |"
+RANK4 = "| 4 | Anthropic | Claude Opus 5.6 | ceiling after Gemini 4 Neon is insufficient |"
 COST = "Gemini 4 Neon is the preferred capability ceiling."
 INSTALL = ROOT / "templates" / "agent-install" / "harness" / "copilot.md"
-ASTRA = "Opus 5.5 and GPT-6.3 Astra"
+ASTRA = "Opus 5.6 and GPT-6.3 Astra"
 ASTRA_SLUG = "`gpt-6.3-astra`"
 ASTRA_PRIOR = "`gpt-6.2-astra`"
 ASTRA_AFTER_SOL = "only after `gpt-6.2-sol` is insufficient"
@@ -36,12 +36,22 @@ CODEX_LOW = "| 1 | OpenAI | GPT-6 Luna | `gpt-6-luna` | `gpt-5.6-luna` |"
 COPILOT_MID = "| 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra`; efficient workhorse |"
 COPILOT_MID_HELIUM = "| 2 | Google | Gemini Helium | `gemini-helium`; when GPT-6.1 Terra is absent |"
 COPILOT_MID_SOL = "| 3 | OpenAI | GPT-6 Sol | when GPT-6.1 Terra and Gemini Helium are absent |"
-COPILOT_MID_SONNET = "| 4 | Anthropic | Claude Sonnet 5.5 | when the OpenAI and Google rows are absent |"
+COPILOT_MID_SONNET = "| 4 | Anthropic | Claude Sonnet 5.6 | when the OpenAI and Google rows are absent |"
 COPILOT_LOW = "| 1 | OpenAI | GPT-6 Luna | value worker |"
 GENERAL_SOL = "| 2 | OpenAI | GPT-6.2 Sol | `gpt-6.2-sol`, `gpt-6.1-sol` |"
 GENERAL_TERRA = "| 1 | OpenAI | GPT-6.1 Terra | `gpt-6.1-terra` |"
 GENERAL_HELIUM = "| 2 | Google | Gemini Helium | `gemini-helium`, `gemini-4-hydrogen` |"
 GENERAL_MID_SOL = "| 3 | OpenAI | GPT-6 Sol | `gpt-6-sol` |"
+GENERAL_OPUS = (
+    "| 6 | Anthropic | Claude Opus 5.6 | `claude-opus-5-6`, `claude-opus-5-5`, "
+    "`claude-opus-5` — ceiling; worse efficiency than Grok or GPT-6.2 Sol |"
+)
+GENERAL_SONNET = (
+    "| 4 | Anthropic | Claude Sonnet 5.6 | `claude-sonnet-5-6`, `sonnet`, "
+    "`claude-sonnet-5-5`, `claude-sonnet-5` |"
+)
+CLAUDE_OPUS = "| 1 | Anthropic | Claude Opus 5.6 | `claude-opus-5-6` / `opus` | `claude-opus-5-5` / `claude-opus-5` |"
+CLAUDE_SONNET = "| 1 | Anthropic | Claude Sonnet 5.6 | `claude-sonnet-5-6` / `sonnet` | `claude-sonnet-5-5` / `claude-sonnet-5` |"
 GENERAL_LUNA = "| 1 | OpenAI | GPT-6 Luna | `gpt-6-luna`, `gpt-5.6-luna` |"
 INDEX_NEON = (
     "Gemini 4 Neon** (`gemini-4-neon`, fallback `gemini-4-carbon`) "
@@ -109,7 +119,9 @@ def main() -> int:
     check(COPILOT_MID in copilot, "mid rank 1 stays GPT-6.1 Terra")
     check(COPILOT_MID_HELIUM in copilot, "mid rank 2 is Gemini Helium")
     check(COPILOT_MID_SOL in copilot, "mid rank 3 is GPT-6 Sol")
-    check(COPILOT_MID_SONNET in copilot, "mid rank 4 is Claude Sonnet 5.5")
+    check(COPILOT_MID_SONNET in copilot, "mid rank 4 is Claude Sonnet 5.6")
+    check("Claude Opus 5.5" not in copilot, "github-copilot.md does not keep Claude Opus 5.5 as the prefer name")
+    check("Claude Sonnet 5.5" not in copilot, "github-copilot.md does not keep Claude Sonnet 5.5 as the prefer name")
     check(copilot.count("`gemini-helium`") == 1, "gemini-helium appears once")
     check(COPILOT_LOW in copilot, "low rank 1 stays GPT-6 Luna")
     check(RANK2 in copilot, "high rank 2 is GPT-6.2 Sol")
@@ -130,6 +142,10 @@ def main() -> int:
     check(GENERAL_TERRA in general, "general.md mid rank 1 stays GPT-6.1 Terra")
     check(GENERAL_HELIUM in general, "general.md mid rank 2 is Gemini Helium with a Hydrogen fallback")
     check(GENERAL_MID_SOL in general, "general.md mid rank 3 is GPT-6 Sol")
+    check(GENERAL_OPUS in general, "general.md high rank 6 is Claude Opus 5.6")
+    check(GENERAL_SONNET in general, "general.md mid rank 4 is Claude Sonnet 5.6")
+    check("Claude Opus 5.5" not in general, "general.md does not keep Claude Opus 5.5 as the prefer name")
+    check("Claude Sonnet 5.5" not in general, "general.md does not keep Claude Sonnet 5.5 as the prefer name")
     check("Gemini 3.8 Flash" not in general, "general.md does not prefer Gemini 3.8 Flash")
     check("gemini-3.8-flash" not in general, "general.md does not contain gemini-3.8-flash")
     check("gemini-3.6-flash" not in general, "general.md does not contain gemini-3.6-flash")
@@ -153,6 +169,12 @@ def main() -> int:
     check("GPT-6.2 Astra" not in index, "PLATFORM-CATALOGS.md does not keep GPT-6.2 Astra as the ceiling name")
     check("GPT-6 Astra" not in index, "PLATFORM-CATALOGS.md does not name GPT-6 Astra")
     check("MAI Code 2" not in index, "PLATFORM-CATALOGS.md does not gain MAI Code 2")
+    check("`claude-opus-5-6`" in index, "PLATFORM-CATALOGS.md rule 9 names claude-opus-5-6")
+    check("`claude-sonnet-5-6`" in index, "PLATFORM-CATALOGS.md rule 9 names claude-sonnet-5-6")
+    check("`claude-opus-5-5`" in index, "PLATFORM-CATALOGS.md rule 9 keeps claude-opus-5-5 as a fallback")
+    check("`claude-sonnet-5-5`" in index, "PLATFORM-CATALOGS.md rule 9 keeps claude-sonnet-5-5 as a fallback")
+    check("`claude-opus-5`" in index, "PLATFORM-CATALOGS.md rule 9 keeps claude-opus-5 as an older fallback")
+    check("`claude-sonnet-5`" in index, "PLATFORM-CATALOGS.md rule 9 keeps claude-sonnet-5 as an older fallback")
 
     codex = CODEX.read_text()
     check("GPT-6.3 Astra" in codex, "codex.md names GPT-6.3 Astra as the ceiling")
@@ -164,10 +186,25 @@ def main() -> int:
     check(CODEX_MID in codex, "codex.md mid rank 1 stays GPT-6.1 Terra")
     check(CODEX_LOW in codex, "codex.md low rank 1 stays GPT-6 Luna")
 
+    claude = (ROOT / "skills" / "concepts" / "platforms" / "claude-code.md").read_text()
+    check(CLAUDE_OPUS in claude, "claude-code.md high prefer is Claude Opus 5.6")
+    check(claude.count(CLAUDE_SONNET) == 2, "claude-code.md mid and low prefer Claude Sonnet 5.6")
+    check("`claude-opus-5-6`" in claude, "claude-code.md names claude-opus-5-6")
+    check("`claude-sonnet-5-6`" in claude, "claude-code.md names claude-sonnet-5-6")
+    check("Sonnet 5.6 for Routine and Moderate" in claude, "claude-code.md cost split names Sonnet 5.6")
+    check("Claude Opus 5.5" not in claude, "claude-code.md does not keep Claude Opus 5.5 as the prefer name")
+    check("Claude Sonnet 5.5" not in claude, "claude-code.md does not keep Claude Sonnet 5.5 as the prefer name")
+
     for path in UNTOUCHED:
         text = path.read_text()
         check("gpt-6.3-astra" not in text, f"{path.name} does not gain gpt-6.3-astra")
         check("gpt-6.2-astra" not in text, f"{path.name} does not gain gpt-6.2-astra")
+
+    cursor = (ROOT / "skills" / "concepts" / "platforms" / "cursor.md").read_text()
+    check("claude-opus-5-6" not in cursor, "cursor.md does not gain claude-opus-5-6")
+    check("claude-sonnet-5-6" not in cursor, "cursor.md does not gain claude-sonnet-5-6")
+    check("claude-opus-5-6" not in CODEX.read_text(), "codex.md does not gain claude-opus-5-6")
+    check("claude-sonnet-5-6" not in CODEX.read_text(), "codex.md does not gain claude-sonnet-5-6")
 
     for path in CLOSED:
         text = path.read_text()
