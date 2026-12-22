@@ -38,3 +38,6 @@ Testing ready. Spec locks in `scripts/test_copilot_catalog.py` and `scripts/vali
 
 ### 2026-12-22
 Restructure ready. Renamed `Test-PromotedSonnet55` to `Test-PromotedSonnet56`. Validators stayed green. Next: `/review MD-1`
+
+### 2026-12-22
+Review CLEAN. Found 2, fixed 1, discarded 1. GitHub review publish returned 403; outcome recorded on the pull request comment. Next: `/ship MD-1`

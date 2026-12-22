@@ -70,4 +70,4 @@
 - Workflow: delta-fast
 
 ## Next
-`/review MD-1` — focused sequential review of the catalogue diff
+`/ship MD-1` — merge after CLEAN review
