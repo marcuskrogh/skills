@@ -898,7 +898,7 @@ function Test-PickerSonnetMid {
     }
 }
 
-function Test-PromotedSonnet55 {
+function Test-PromotedSonnet56 {
     param([string]$PlatformsDir)
 
     $claudePath = Join-Path $PlatformsDir "claude-code.md"
@@ -1063,7 +1063,7 @@ $platformsDir = Join-Path $ConceptsDir "platforms"
 Test-GeneralLockedRows -PlatformsDir $platformsDir
 Test-ClaudeCodeCatalog -ClaudePlatform (Join-Path $platformsDir "claude-code.md")
 Test-CopilotCatalog -CopilotPlatform (Join-Path $platformsDir "github-copilot.md")
-Test-PromotedSonnet55 -PlatformsDir $platformsDir
+Test-PromotedSonnet56 -PlatformsDir $platformsDir
 Test-PromotedGpt62Sol -PlatformsDir $platformsDir -ConceptsDir $ConceptsDir
 Test-CodexCatalog -CodexPlatform (Join-Path $platformsDir "codex.md")
 Test-BannedPlatformSlugs -PlatformsDir $platformsDir

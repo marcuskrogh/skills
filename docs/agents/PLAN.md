@@ -70,4 +70,4 @@
 - Workflow: delta-fast
 
 ## Next
-`/test MD-1` — lock the 5.6 prefer slugs against the pass criteria
+`/review MD-1` — focused sequential review of the catalogue diff
