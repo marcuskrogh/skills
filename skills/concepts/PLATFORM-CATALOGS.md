@@ -47,7 +47,8 @@ Claude Code / Codex / Copilot). An incomplete Task `model` enum is not unknown
    a type would still run a third-party default, keep the work on the manager.
 9. **Claude Code subscription** — on Claude Code, the platform file is a closed
    allowlist of subscription Anthropic slugs (`claude-opus-5-6`, `claude-sonnet-5-6`,
-   with `claude-opus-5-5` / `claude-sonnet-5-5` fallbacks). Never omit `model` or
+   with `claude-opus-5-5` / `claude-sonnet-5-5` fallbacks, then `claude-opus-5` /
+   `claude-sonnet-5`). Never omit `model` or
    pass `inherit`. Never pass API-rate, Fable, or Haiku slugs.
 10. **Codex and Copilot explicit model** — on Codex and GitHub Copilot, never
    omit `model` or pass `inherit` when the harness exposes per-worker `model`.

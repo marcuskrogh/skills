@@ -173,6 +173,8 @@ def main() -> int:
     check("`claude-sonnet-5-6`" in index, "PLATFORM-CATALOGS.md rule 9 names claude-sonnet-5-6")
     check("`claude-opus-5-5`" in index, "PLATFORM-CATALOGS.md rule 9 keeps claude-opus-5-5 as a fallback")
     check("`claude-sonnet-5-5`" in index, "PLATFORM-CATALOGS.md rule 9 keeps claude-sonnet-5-5 as a fallback")
+    check("`claude-opus-5`" in index, "PLATFORM-CATALOGS.md rule 9 keeps claude-opus-5 as an older fallback")
+    check("`claude-sonnet-5`" in index, "PLATFORM-CATALOGS.md rule 9 keeps claude-sonnet-5 as an older fallback")
 
     codex = CODEX.read_text()
     check("GPT-6.3 Astra" in codex, "codex.md names GPT-6.3 Astra as the ceiling")
