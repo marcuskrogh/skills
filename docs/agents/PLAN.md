@@ -65,9 +65,9 @@
 - Task: MD-1
 - Sub-tasks: MD-2, MD-3
 - Branch: cursor/claude-5-6-catalog-9e95
-- PR: (pending)
+- PR: https://github.com/marcuskrogh/skills/pull/80
 - Classification: tweak
 - Workflow: delta-fast
 
 ## Next
-`/architect MD-1` — record the catalogue shape before implement
+`/implement MD-1` — apply the 5.6 prefer slugs on the delivery branch

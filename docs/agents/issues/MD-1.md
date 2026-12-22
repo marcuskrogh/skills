@@ -7,7 +7,7 @@
 | Parent | |
 | Children | MD-2, MD-3 |
 | Artifact | PLAN.md |
-| PR | |
+| PR | https://github.com/marcuskrogh/skills/pull/80 |
 | Created | 2026-12-22 |
 
 ## Summary
@@ -26,3 +26,6 @@ Replace Claude Opus 5.5 and Claude Sonnet 5.5 as the prefer models on Anthropic 
 
 ### 2026-12-22
 Plan approved by the standing daily catalogue routine. Next: `/architect MD-1`
+
+### 2026-12-22
+Architecture recorded at `docs/agents/ARCHITECTURE.md`. Next: `/implement MD-1`
